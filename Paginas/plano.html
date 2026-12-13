@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d14">
+  <title>Plano de estudos — TJPB 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../in.css">
+  <script src="../in.js"></script>
+</head>
+<body>
+<div class="site-chrome">
+  <nav class="focus-nav" aria-label="Sequência de páginas de estudo">
+    <a href="../index.html"><span class="focus-step">01</span> Simulado e trilha</a>
+    <a href="metas.html"><span class="focus-step">02</span> Metas</a>
+    <a href="anexados.html"><span class="focus-step">03</span> Anexados</a>
+    <a href="plano.html" aria-current="page"><span class="focus-step">04</span> Plano</a>
+  </nav>
+</div>
+<div class="page-grid focus-page">
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">TJPB • Desenvolvimento de Sistemas</span>
+        <span class="dossier-meta">PÁGINA 04 • PLANO</span>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-theme-toggle" aria-pressed="true">Tema claro</button>
+    </div>
+    <div>
+      <h1>Plano de estudos até a prova</h1>
+      <p class="standfirst">Um roteiro semanal separado do simulado, com marcações salvas neste navegador.</p>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="plano-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07/12/2026 — 23/01/2027</span>
+          <span class="dossier-meta">Prova prevista para 24/01/2027</span>
+        </div>
+        <div class="focus-toolbar">
+          <span class="tag tag-slate" id="plan-progress" aria-live="polite">0 de 7 semanas marcadas</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="clear-plan-progress">Limpar marcações</button>
+        </div>
+      </div>
+      <h2 id="plano-heading">Roteiro sugerido de sete semanas</h2>
+      <p class="focus-banner">Plano pessoal e flexível; as semanas e atividades não são regras do edital. Ajuste a carga à sua rotina e use o Anexo I como referência para priorizar conteúdos.</p>
+      <div class="focus-grid">
+        <label class="focus-week"><input type="checkbox" data-plan-key="w1"><span><h3>Semana 1 • 07–13/12</h3><p><strong>Diagnóstico e base geral.</strong> Português, interpretação e raciocínio lógico; identifique lacunas antes de avançar.</p><p class="text-sm-muted">Entrega: lista curta de assuntos fracos e primeira rodada de questões.</p></span></label>
+        <label class="focus-week"><input type="checkbox" data-plan-key="w2"><span><h3>Semana 2 • 14–20/12</h3><p><strong>Dados e algoritmos.</strong> SQL, lógica de três valores, modelagem relacional, normalização e estruturas de dados.</p><p class="text-sm-muted">Entrega: revisar cada erro de banco de dados e complexidade.</p></span></label>
+        <label class="focus-week"><input type="checkbox" data-plan-key="w3"><span><h3>Semana 3 • 21–27/12</h3><p><strong>Desenvolvimento.</strong> Java, Spring, APIs, testes, requisitos e qualidade de software.</p><p class="text-sm-muted">Entrega: resolver questões e produzir um resumo curto de erros recorrentes.</p></span></label>
+        <label class="focus-week"><input type="checkbox" data-plan-key="w4"><span><h3>Semana 4 • 28/12–03/01</h3><p><strong>Arquitetura e operação.</strong> Integração, sistemas distribuídos, DevOps, containers e segurança.</p><p class="text-sm-muted">Entrega: revisar trade-offs e desenhar um fluxo de integração de ponta a ponta.</p></span></label>
+        <label class="focus-week"><input type="checkbox" data-plan-key="w5"><span><h3>Semana 5 • 04–10/01</h3><p><strong>Judiciário digital e revisão.</strong> CNJ, PDPJ-Br, MNI, LGPD, acessibilidade e tópicos do Anexo I ainda pendentes.</p><p class="text-sm-muted">Entrega: consolidar as normas e tecnologias que aparecem no edital.</p></span></label>
+        <label class="focus-week"><input type="checkbox" data-plan-key="w6"><span><h3>Semana 6 • 11–17/01</h3><p><strong>Simulados e discursiva.</strong> Faça dois simulados objetivos cronometrados; revise os erros e redija ao menos um estudo de caso de até 30 linhas.</p><p class="text-sm-muted">Entrega: lista final de pontos a revisar e uma resposta discursiva revisada.</p></span></label>
+        <label class="focus-week"><input type="checkbox" data-plan-key="w7"><span><h3>Semana 7 • 18–23/01</h3><p><strong>Revisão final e descanso.</strong> Retome resumos, fórmulas e erros recorrentes; reduza a carga na véspera.</p><p class="text-sm-muted">Entrega: materiais e logística da prova conferidos. Prova prevista para 24/01.</p></span></label>
+      </div>
+    </section>
+
+    <section aria-labelledby="rotina-heading">
+      <h2 id="rotina-heading">Rotina para cada bloco de estudo</h2>
+      <div class="focus-stat-grid">
+        <article class="focus-stat"><strong>1 • Estudar</strong><span>Leia o tópico do Anexo I e faça uma ficha breve.</span></article>
+        <article class="focus-stat"><strong>2 • Praticar</strong><span>Resolva questões sem consulta e marque o tempo.</span></article>
+        <article class="focus-stat"><strong>3 • Corrigir</strong><span>Registre o motivo do erro e retome o assunto depois.</span></article>
+        <article class="focus-stat"><strong>4 • Revisar</strong><span>Volte aos erros em intervalos curtos e antes do simulado.</span></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer"><span>Plano editável neste navegador.</span></footer>
+  <nav class="focus-pager" aria-label="Avançar na sequência de estudo">
+    <a href="anexados.html">← Etapa anterior: Anexados</a>
+    <span class="text-sm-muted">Etapa 04 de 04 • Plano</span>
+    <a href="../index.html">Recomeçar: Simulado e trilha ↺</a>
+  </nav>
+</div>
+</body>
+</html>

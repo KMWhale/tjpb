@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>Central de Estudos TJPB 2026 — Analista Judiciário (Desenvolvimento de Sistemas)</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<script src="in.js"></script>
+<link rel="stylesheet" href="in.css">
+</head>
+<body>
+<div class="site-chrome">
+  <nav class="focus-nav" aria-label="Sequência de páginas de estudo">
+    <a href="index.html" aria-current="page"><span class="focus-step">01</span> Simulado e trilha</a>
+    <a href="Paginas/metas.html"><span class="focus-step">02</span> Metas</a>
+    <a href="Paginas/anexados.html"><span class="focus-step">03</span> Anexados</a>
+    <a href="Paginas/plano.html"><span class="focus-step">04</span> Plano</a>
+  </nav>
+</div>
+<div class="page-grid">
+
+  <!-- HEADER DOSSIER -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">Edital nº 01/2026 • TJPB</span>
+        <span class="dossier-meta">Banca FGV • João Pessoa/PB • Analista Judiciário — Desenvolvimento de Sistemas</span>
+        <span class="dossier-meta">PÁGINA 01 • SIMULADO E TRILHA</span>
+      </div>
+      <span class="dossier-meta" id="save-status">Progresso sincronizado</span>
+    </div>
+
+    <h1>Central de Estudos TJPB: Desenvolvimento de Sistemas</h1>
+    <p class="standfirst">Painel do edital, trilha de TI e CNJ, simulado FGV e oficina discursiva; metas, PDFs e plano de estudos estão em páginas próprias.</p>
+
+    <div class="alert-banner" role="region" aria-label="Alerta de prazos do edital">
+      <div class="alert-banner-body">
+        <i data-lucide="calendar-clock" aria-hidden="true"></i>
+        <div>
+          <div class="alert-banner-title">Cronograma atualizado em 07 de dezembro de 2026</div>
+          <p class="alert-banner-text">
+            <strong>Inscrições e envio de documentos PCD:</strong> os prazos do edital terminaram em 18/11/2026. <strong>Próxima etapa:</strong> Provas Objetiva e Discursiva em <strong>24/01/2027, das 13h às 18h</strong>, em João Pessoa/PB; os portões fecham às <strong>12h30</strong> (horário de Brasília). Confira local e comunicados atualizados na página oficial da FGV.
+          </p>
+        </div>
+      </div>
+      <div class="header-top-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-theme-toggle" aria-label="Ativar tema claro" aria-pressed="true">
+          Tema claro
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportProgressReport()">
+          <i data-lucide="download" aria-hidden="true"></i> Exportar Resumo (.txt)
+        </button>
+        <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i> Resetar Dados
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-strip" aria-label="Navegação das seções">
+      <a href="#sec-dashboard" class="nav-link-btn"><span class="index-num">01</span> Visão do Edital</a>
+      <a href="#sec-trilha" class="nav-link-btn"><span class="index-num">02</span> Trilha de TI &amp; CNJ</a>
+      <a href="#sec-simulado" class="nav-link-btn"><span class="index-num">03</span> Simulado FGV</a>
+      <a href="#sec-discursiva" class="nav-link-btn"><span class="index-num">04</span> Discursiva (30 Linhas)</a>
+    </nav>
+  </header>
+
+  <!-- 01. DASHBOARD & EDITAL -->
+  <section id="sec-dashboard" aria-labelledby="heading-dashboard">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">01 • Dashboard</span>
+        <span class="dossier-meta">Métricas de Preparação e Estrutura do Edital (Itens 2.1, 10.7 e 10.8)</span>
+      </div>
+    </div>
+    <h2 id="heading-dashboard" style="margin-bottom: var(--space-md);">Visão Geral da Prova &amp; Desempenho Atual</h2>
+
+    <!-- KPI Row -->
+    <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+      <article class="figure-card kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Trilha de Estudos</span>
+          <span class="tag tag-slate" id="kpi-trilha-pct">0%</span>
+        </div>
+        <div class="kpi-value" id="kpi-trilha-val">0 / 30</div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-trilha-bar" style="width:0%"></div></div>
+        <p class="kpi-sub">Tópicos prioritários concluídos (TI, CNJ e Gerais)</p>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Simulado FGV</span>
+          <span class="tag tag-amber" id="kpi-quiz-badge">Sem tentativas</span>
+        </div>
+        <div class="kpi-value" id="kpi-quiz-val">0 / 30</div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-quiz-bar" style="width:0%"></div></div>
+        <p class="kpi-sub" id="kpi-quiz-sub">Acertos neste treino autoral de 30 questões</p>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Discursiva (Estudo de Caso)</span>
+          <span class="tag tag-slate" id="kpi-essay-badge">0 / 30 linhas</span>
+        </div>
+        <div class="kpi-value" id="kpi-essay-val">— / 40</div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-essay-bar" style="width:0%"></div></div>
+        <p class="kpi-sub" id="kpi-essay-sub">Autoavaliação e rascunho salvos localmente</p>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Pontuação Máxima Total</span>
+          <span class="tag tag-gold">100 Pts</span>
+        </div>
+        <div class="kpi-value">60 + 40</div>
+        <div class="progress-track"><div class="progress-fill is-positive" style="width:100%"></div></div>
+        <p class="kpi-sub">60 objetivas (1 pt/questão) + 40 estudo de caso</p>
+      </article>
+    </div>
+
+    <!-- Breakdown + Score Simulator -->
+    <div class="split-7-5">
+      <div class="figure-card">
+        <h3 style="margin-bottom: var(--space-xs);">Composição Oficial da Nota (Edital 01/2026 + Retificações)</h3>
+        <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Para Analista de TI — Desenvolvimento de Sistemas, a objetiva tem 10 questões de Português, 10 de Raciocínio Lógico e Matemático e 40 específicas. A prova discursiva é um estudo de caso de até 30 linhas. São etapas eliminatórias e classificatórias, sem consulta; específicas e discursiva somam <strong>80% da nota total</strong>.
+        </p>
+
+        <div class="chart-container" style="margin-bottom: var(--space-md);">
+          <canvas id="editalChart" aria-label="Gráfico de distribuição de pontos do concurso TJPB"></canvas>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Módulo / Disciplina</th>
+                <th>Caráter</th>
+                <th class="num">Questões</th>
+                <th class="num">Peso Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Língua Portuguesa (Gerais)</td>
+                <td>Elim. e Classif.</td>
+                <td class="num">10</td>
+                <td class="num">10%</td>
+              </tr>
+              <tr>
+                <td>Raciocínio Lógico e Matemático (Gerais)</td>
+                <td>Elim. e Classif.</td>
+                <td class="num">10</td>
+                <td class="num">10%</td>
+              </tr>
+              <tr>
+                <td><strong>Conhecimentos Específicos — Desenv. de Sistemas</strong></td>
+                <td>Elim. e Classif.</td>
+                <td class="num"><strong>40</strong></td>
+                <td class="num"><strong>40%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Prova Discursiva — Estudo de Caso (30 linhas)</strong></td>
+                <td>Elim. e Classif.</td>
+                <td class="num">1 caso</td>
+                <td class="num"><strong>40%</strong></td>
+              </tr>
+              <tr class="total-row">
+                <td>Total Geral do Concurso</td>
+                <td>Ampla: 36/60 • Reservas: 28,8/60 (29 acertos)</td>
+                <td class="num">60 obj + 1 disc</td>
+                <td class="num">100 pts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="aside-box" aria-label="Atalho para metas e cortes"><h3>Metas em página própria</h3><p style="font-size:0.875rem;color:var(--on-surface-variant);margin:var(--space-sm) 0 var(--space-md);">Consulte os cortes oficiais e projete sua pontuação sem misturar regras do edital com metas pessoais.</p><a class="btn btn-primary" href="Paginas/metas.html">Abrir metas e simulador de corte</a></aside>
+    </div>
+  </section>
+
+  <!-- 02. TRILHA DE ESTUDOS -->
+  <section id="sec-trilha" aria-labelledby="heading-trilha">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">02 • Trilha Técnica</span>
+        <span class="dossier-meta">Tópicos Prioritários de TI, Normas CNJ e Núcleo Básico FGV</span>
+      </div>
+      <span class="dossier-meta" id="trilha-filter-count">30 tópicos exibidos</span>
+    </div>
+    <h2 id="heading-trilha" style="margin-bottom: var(--space-sm);">Trilha de Estudos por Domínio &amp; Fichas de Revisão</h2>
+    <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+      Esta trilha reúne 30 tópicos prioritários, mas não substitui a leitura de todo o Anexo I. Os resumos e exemplos de tecnologias aprofundam o conteúdo; quando uma versão, ferramenta ou padrão não estiver nomeado no edital, trate-o como complemento.
+    </p>
+    <details class="figure-card panel-gap-bottom">
+      <summary style="cursor:pointer;font-weight:700;">Conferência de cobertura do Anexo I — cargo de Desenvolvimento de Sistemas</summary>
+      <div style="margin-top:var(--space-md);">
+        <p class="section-subnote">O edital prevê 10 questões de cada disciplina geral e 40 específicas. Use estes blocos como lista de conferência além da trilha resumida:</p>
+        <ul style="margin:0;padding-left:1.25rem;color:var(--on-surface-variant);">
+          <li><strong>Português (10):</strong> interpretação, gêneros, coesão, gramática, reescrita e redação oficial.</li>
+          <li><strong>Raciocínio Lógico e Matemático (10):</strong> conjuntos, proporções, porcentagem, regra de três, juros, equações, funções, sequências, matrizes, probabilidade, combinatória, estatística, lógica proposicional e problemas.</li>
+          <li><strong>Fundamentos comuns de TI:</strong> arquitetura, sistemas operacionais, redes TCP/IP, nuvem, engenharia de software, requisitos, testes, segurança, LGPD, ISO 27001/27002/27005, COBIT 2019, ITIL 4, contratações, dados e transformação digital; PDPJ-Br e normas CNJ 370/2021, 396/2021, 468/2022 e 615/2025; acessibilidade; MoReq-Jus, RDC-Arq e Res. CNJ 522/2023; PDTI TJPB 2024–2026.</li>
+          <li><strong>Engenharia, arquitetura e programação:</strong> SDLC, Scrum, Kanban, Lean, SAFe, APF/IFPUG, SDD, system design, GoF, SOA, REST/SOAP, microsserviços, DDD, mensageria, algoritmos, estruturas de dados, POO, SOLID, Java/Spring/JPA, JavaScript/TypeScript, Node.js, Angular/React, Python, Dart e Flutter.</li>
+          <li><strong>Mobile e persistência:</strong> ciclos Android/iOS, armazenamento local seguro, SQLite/Room/Hive/Isar, APIs REST, JSON, notificações push, modelo relacional, SQL, tuning, PostgreSQL, Oracle, MySQL/MariaDB, SQL Server, NoSQL e bancos vetoriais.</li>
+          <li><strong>DevOps, nuvem e observabilidade:</strong> CI/CD, Git, GitOps, Docker, Kubernetes, IaaS/PaaS/SaaS, Terraform, Zabbix, Prometheus/Grafana, ELK/OpenSearch, tracing e APM.</li>
+          <li><strong>IA, segurança e qualidade:</strong> NLP, embeddings, Transformers, LLMs, engenharia de prompt, APIs, LangChain, RAG, desenvolvimento seguro, modelagem de ameaças, OWASP, criptografia, PKI/ICP-Brasil, SAML/OAuth/OIDC/JWT, segurança de IA, TDD, testes, SAST/DAST/IAST, SonarQube, contract e mutation testing.</li>
+          <li><strong>Judiciário, interoperabilidade e UX:</strong> PDPJ-Br (Res. CNJ 335/2020), MNI (Res. 91/2009), MInG, LGPD, Marco Civil, governança algorítmica, normas CNJ de IA, UI/UX, eMAG, WCAG 2.1/2.2, HTML semântico, ARIA e leitores de tela.</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="controls-row" style="margin-bottom: var(--space-md);">
+      <div class="field-group" style="flex: 1 1 260px;">
+        <label class="field-label" for="trilha-search">Buscar tópico ou tecnologia</label>
+        <input type="search" id="trilha-search" class="input-control" placeholder="Ex.: Spring, MNI, PDPJ, Window, Flutter, LGPD…" oninput="renderTrackList()">
+      </div>
+      <div class="field-group" style="flex: 0 1 220px;">
+        <label class="field-label" for="trilha-priority">Filtrar prioridade</label>
+        <select id="trilha-priority" class="select-control" onchange="renderTrackList()">
+          <option value="all">Todas as prioridades</option>
+          <option value="alta">Somente Alta Prioridade</option>
+          <option value="pendente">Apenas Pendentes</option>
+          <option value="concluido">Apenas Concluídos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-chips" id="trilha-domain-chips" role="group" aria-label="Filtrar por domínio técnico"></div>
+
+    <div class="split-6-6">
+      <div>
+        <div class="topic-list" id="trilha-list" role="list"></div>
+      </div>
+
+      <article class="figure-card detail-sticky" id="trilha-detail" aria-live="polite">
+        <!-- Populated by JS -->
+      </article>
+    </div>
+  </section>
+
+  <!-- 03. SIMULADO INTERATIVO FGV -->
+  <section id="sec-simulado" aria-labelledby="heading-simulado">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">03 • Simulado FGV</span>
+        <span class="dossier-meta">30 Questões Autorais de Treino; não são questões oficiais</span>
+      </div>
+      <div style="display:flex; gap:var(--space-xs); align-items:center;">
+        <span class="dossier-meta" id="quiz-score-pill">0/30 respondidas</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-quiz" onclick="handleResetQuiz(this)">Limpar Simulado</button>
+      </div>
+    </div>
+    <h2 id="heading-simulado" style="margin-bottom: var(--space-md);">Simulado Interativo — Estilo Banca FGV</h2>
+    <p class="section-intro" style="margin-bottom:var(--space-md);">Caderno proporcional à objetiva do TJPB: 5 questões de Português, 5 de Raciocínio Lógico e 20 de TI. Use os filtros para treinar cada bloco; as questões são autorais e não transcrevem os PDFs de referência. Os novos temas técnicos foram selecionados após revisar o TJSC/FGV 2026; os cadernos completos estão em Anexados.</p>
+
+    <div class="controls-row" style="margin-bottom: var(--space-md);">
+      <div class="field-group" style="flex: 0 1 320px;">
+        <label class="field-label" for="quiz-domain-filter">Selecionar caderno ou assunto</label>
+        <select id="quiz-domain-filter" class="select-control" onchange="filterQuizQuestions()">
+          <option value="all">Caderno completo (30 questões)</option>
+          <option value="gerais">Conhecimentos Gerais (10 questões)</option>
+          <option value="ti">Conhecimentos Específicos de TI (20 questões)</option>
+          <option value="Português">Português (5 questões)</option>
+          <option value="RLM">Raciocínio Lógico (5 questões)</option>
+          <option value="Algoritmos">Algoritmos &amp; Estruturas de Dados</option>
+          <option value="Arquitetura">Arquitetura &amp; System Design</option>
+          <option value="Engenharia">Engenharia de Software &amp; Padrões</option>
+          <option value="Java">Java &amp; Spring Boot</option>
+          <option value="Flutter">Flutter &amp; Mobile</option>
+          <option value="SQL">Bancos de Dados &amp; SQL</option>
+          <option value="DevOps">DevOps, Containers &amp; Segurança</option>
+          <option value="Redes">Redes e Infraestrutura</option>
+          <option value="CNJ">Normas CNJ (PDPJ-Br &amp; MNI)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:var(--space-xs); align-items:center;">
+        <button type="button" class="btn btn-secondary" onclick="stepQuiz(-1)" id="btn-quiz-prev">Anterior</button>
+        <button type="button" class="btn btn-primary" onclick="stepQuiz(1)" id="btn-quiz-next">Próxima Questão</button>
+      </div>
+    </div>
+
+    <div class="quiz-nav-grid" id="quiz-nav-grid" aria-label="Navegação entre questões"></div>
+
+    <article class="figure-card" id="quiz-card" aria-live="polite">
+      <!-- Populated by JS -->
+    </article>
+  </section>
+
+  <!-- 04. PRÁTICA DISCURSIVA (30 LINHAS) -->
+  <section id="sec-discursiva" aria-labelledby="heading-discursiva">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">04 • Oficina Discursiva</span>
+        <span class="dossier-meta">Estudo de Caso • 40 Pontos • Técnica de 30 Linhas (2ª Retificação — Item 10.7)</span>
+      </div>
+    </div>
+    <h2 id="heading-discursiva" style="margin-bottom: var(--space-sm);">Simulador de Estudo de Caso &amp; Espelho Comentado</h2>
+    <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+      Conforme os subitens 10.7.1 e 10.7.2, a FGV exige análise crítica do contexto, identificação dos problemas, aplicação teórica/normativa e proposição de soluções adequadas. Treine dentro do limite real de <strong>30 linhas</strong>.
+    </p>
+
+    <div class="controls-row" style="margin-bottom: var(--space-md);">
+      <div class="field-group" style="flex: 1 1 340px;">
+        <label class="field-label" for="essay-case-select">Selecionar Cenário de Estudo de Caso</label>
+        <select id="essay-case-select" class="select-control" onchange="switchEssayCase()">
+          <option value="case1">Caso 01: Integração TJPB à PDPJ-Br, MNI e Gargalos SQL/LGPD</option>
+          <option value="case2">Caso 02: App Judicial em Flutter, API Spring Boot e Deploy Zero-Downtime</option>
+        </select>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">
+        <span class="tag tag-slate" id="essay-timer-display" style="min-height:44px; padding: 0 var(--space-md); font-size:0.9375rem;">60:00</span>
+        <button type="button" class="btn btn-secondary" id="btn-timer-toggle" onclick="toggleEssayTimer()">Iniciar Cronômetro</button>
+        <button type="button" class="btn btn-secondary" onclick="resetEssayTimer()">Zerar Tempo</button>
+      </div>
+    </div>
+
+    <div class="figure-card" style="margin-bottom: var(--space-lg);" id="essay-prompt-box">
+      <!-- Case statement populated by JS -->
+    </div>
+
+    <!-- Estrutura 30 linhas -->
+    <div class="structure-steps" aria-label="Roteiro estrutural das 30 linhas">
+      <div class="structure-step">
+        <div class="kpi-label">Linhas 01–05 • Diagnóstico</div>
+        <p style="font-size:0.8125rem; margin-top:var(--space-xs);">Retome o contexto do TJPB e enumere objetivamente os problemas técnicos e normativos identificados.</p>
+      </div>
+      <div class="structure-step">
+        <div class="kpi-label">Linhas 06–15 • Fundamentação</div>
+        <p style="font-size:0.8125rem; margin-top:var(--space-xs);">Explique as causas-raiz à luz da engenharia de software e das normas (Res. CNJ 335/2020, MNI, LGPD).</p>
+      </div>
+      <div class="structure-step">
+        <div class="kpi-label">Linhas 16–26 • Soluções</div>
+        <p style="font-size:0.8125rem; margin-top:var(--space-xs);">Proponha medidas concretas (padrões arquiteturais, índices/SQL, mensageria, CI/CD, segurança) com trade-offs.</p>
+      </div>
+      <div class="structure-step">
+        <div class="kpi-label">Linhas 27–30 • Fechamento</div>
+        <p style="font-size:0.8125rem; margin-top:var(--space-xs);">Sintetize os ganhos de disponibilidade, rastreabilidade, escalabilidade e conformidade institucional.</p>
+      </div>
+    </div>
+
+    <div class="split-7-5">
+      <!-- Editor -->
+      <div class="figure-card">
+        <div class="field-group">
+          <label class="field-label" for="essay-editor">Folha de Resposta Definitiva Simulada (Base: ~78 caracteres/linha • Máx. 30 linhas)</label>
+          <textarea id="essay-editor" class="textarea-control essay-textarea" placeholder="Redija sua resposta discursiva aqui em linguagem técnica, objetiva e sem marcas de identificação…" oninput="onEssayInput()"></textarea>
+        </div>
+        <div class="essay-metrics-bar">
+          <span id="essay-line-count">0 / 30 linhas estimadas</span>
+          <span id="essay-word-count">0 palavras • 0 caracteres</span>
+          <span id="essay-line-status" class="tag tag-slate">Dentro do limite</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md); align-items:center;">
+          <button type="button" class="btn btn-primary" onclick="toggleModelAnswer()">
+            <i data-lucide="eye" aria-hidden="true"></i> <span id="btn-mirror-label">Revelar Espelho Comentado (40 pts)</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-clear-essay" onclick="handleClearEssay(this)">Limpar Rascunho</button>
+          <span class="inline-toast" id="essay-saved-msg" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- Checklist Nota Zero + Autoavaliação -->
+      <aside class="aside-box">
+        <h3 style="margin-bottom: var(--space-xs);">Checklist Anti-Nota Zero (Item 10.7.3)</h3>
+        <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+          Critérios de nota zero do item 10.7.3, incluído na 2ª Retificação:
+        </p>
+        <div id="essay-anti-zero-list">
+          <label class="checklist-item">
+            <input type="checkbox" class="topic-checkbox" data-check="zero1" onchange="saveChecklistState()">
+            <span style="font-size:0.875rem;">Redação integral em Língua Portuguesa, legível, sem desenhos, versos ou espaçamento excessivo.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="topic-checkbox" data-check="zero2" onchange="saveChecklistState()">
+            <span style="font-size:0.875rem;">Ausência total de marca, assinatura, rubrica ou símbolo que identifique o candidato.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="topic-checkbox" data-check="zero3" onchange="saveChecklistState()">
+            <span style="font-size:0.875rem;">Sem cópia, transcrição ou plágio de outro autor; conteúdo técnico não plenamente incorreto.</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="topic-checkbox" data-check="zero4" onchange="saveChecklistState()">
+            <span style="font-size:0.875rem;">Na prova presencial: uso obrigatório de caneta esferográfica de tinta azul ou preta.</span>
+          </label>
+        </div>
+
+        <div style="margin-top: var(--space-lg); border-top: var(--section-rule); padding-top: var(--space-md);">
+          <h3 style="margin-bottom: var(--space-xs);">Rubrica pessoal de estudo (40 pontos)</h3>
+          <p class="text-sm-muted">A distribuição abaixo é autoral; o edital fixa o valor total e o corte mínimo, mas não esta divisão por critérios.</p>
+          <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+            Atribua sua nota após comparar seu texto com o espelho comentado:
+          </p>
+          <div class="rubric-row">
+            <label for="rubric-a" style="font-size:0.875rem;">A. Diagnóstico dos problemas (0–10)</label>
+            <input type="number" id="rubric-a" class="input-control rubric-score-input" min="0" max="10" step="0.5" value="0" oninput="updateRubricTotal()">
+          </div>
+          <div class="rubric-row">
+            <label for="rubric-b" style="font-size:0.875rem;">B. Fundamentação técnica/CNJ (0–14)</label>
+            <input type="number" id="rubric-b" class="input-control rubric-score-input" min="0" max="14" step="0.5" value="0" oninput="updateRubricTotal()">
+          </div>
+          <div class="rubric-row">
+            <label for="rubric-c" style="font-size:0.875rem;">C. Soluções e encaminhamentos (0–12)</label>
+            <input type="number" id="rubric-c" class="input-control rubric-score-input" min="0" max="12" step="0.5" value="0" oninput="updateRubricTotal()">
+          </div>
+          <div class="rubric-row">
+            <label for="rubric-d" style="font-size:0.875rem;">D. Clareza, coesão e norma culta (0–4)</label>
+            <input type="number" id="rubric-d" class="input-control rubric-score-input" min="0" max="4" step="0.5" value="0" oninput="updateRubricTotal()">
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:var(--space-md);">
+            <span class="kpi-label">Nota Simulada Discursiva</span>
+            <span class="kpi-value" style="font-size:1.5rem; color:var(--secondary);" id="rubric-total-display">0,0 / 40</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Espelho Comentado (Collapsible) -->
+    <div id="essay-mirror-container" style="display:none; margin-top: var(--space-lg);" class="figure-card">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <div>
+      <strong>Fontes utilizadas:</strong> Edital nº 01/2026, versão consolidada até 30/10/2026, e 1ª, 2ª e 3ª retificações. A 3ª retificação, publicada em 12/11/2026, altera vagas de Contabilidade; Desenvolvimento de Sistemas segue com 10 vagas (6 AC, 1 PCD e 3 para pessoas negras). Material complementar de estudo; acompanhe os atos oficiais da FGV e do TJPB.
+    </div>
+    <div><strong>Materiais anexados:</strong> disponíveis na etapa 03 da sequência.</div>
+    <div>
+      Material autoral para organização dos estudos. Consulte sempre os atos e eventuais atualizações no DJE-PB e na página oficial da FGV.
+    </div>
+  </footer>
+
+  <nav class="focus-pager" aria-label="Avançar na sequência de estudo">
+    <span class="text-sm-muted">Etapa 01 de 04 • Simulado e trilha</span>
+    <a href="Paginas/metas.html">Próxima etapa: Metas →</a>
+  </nav>
+
+</div>
+
+<api-shim></api-shim>
+<script src="app.js" defer></script>
+</body>
+</html>
