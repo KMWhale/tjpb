@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var themeStorageKey = "tjpbstudy-theme-v2";
-  var planStorageKey = "tjpbstudy-plan-v1";
+  var planStorageKey = "tjpbstudy-plan-25d-v1";
   var metaStorageKey = "tjpbstudy-metas-v1";
 
   function readJson(key, fallback) {
@@ -109,7 +109,7 @@
         nextState[key] = check.checked;
         if (check.checked) done += 1;
       });
-      if (progress) progress.textContent = done + " de " + checks.length + " semanas marcadas";
+      if (progress) progress.textContent = done + " de " + checks.length + " dias marcados";
       if (save) writeJson(planStorageKey, nextState);
     }
     checks.forEach(function (check) {
