@@ -30,7 +30,7 @@
     </div>
     <div>
       <h1>Plano de estudos até a prova</h1>
-      <p class="standfirst">Um roteiro semanal separado do simulado, com marcações salvas neste navegador.</p>
+      <p class="standfirst">Um roteiro de 25 dias para o cenário apertado, com revisão final leve e marcações salvas neste navegador.</p>
     </div>
   </header>
 
@@ -38,39 +38,70 @@
     <section aria-labelledby="plano-heading">
       <div class="dossier-bar">
         <div class="dossier-bar-left">
-          <span class="dossier-pill">07/12/2026 — 23/01/2027</span>
-          <span class="dossier-meta">Prova prevista para 24/01/2027</span>
+          <span class="dossier-pill">24/12/2026 — 17/01/2027 • 25 dias</span>
+          <span class="dossier-meta">Prova: 24/01/2027 • 13h–18h • portões até 12h30</span>
         </div>
         <div class="focus-toolbar">
-          <span class="tag tag-slate" id="plan-progress" aria-live="polite">0 de 7 semanas marcadas</span>
+          <span class="tag tag-slate" id="plan-progress" aria-live="polite">0 de 25 dias marcados</span>
           <button type="button" class="btn btn-secondary btn-sm" id="clear-plan-progress">Limpar marcações</button>
         </div>
       </div>
-      <h2 id="plano-heading">Roteiro sugerido de sete semanas</h2>
-      <p class="focus-banner">Plano pessoal e flexível; as semanas e atividades não são regras do edital. Ajuste a carga à sua rotina e use o Anexo I como referência para priorizar conteúdos.</p>
-      <div class="focus-grid">
-        <label class="focus-week"><input type="checkbox" data-plan-key="w1"><span><h3>Semana 1 • 07–13/12</h3><p><strong>Diagnóstico e base geral.</strong> Português, interpretação e raciocínio lógico; identifique lacunas antes de avançar.</p><p class="text-sm-muted">Entrega: lista curta de assuntos fracos e primeira rodada de questões.</p></span></label>
-        <label class="focus-week"><input type="checkbox" data-plan-key="w2"><span><h3>Semana 2 • 14–20/12</h3><p><strong>Dados e algoritmos.</strong> SQL, lógica de três valores, modelagem relacional, normalização e estruturas de dados.</p><p class="text-sm-muted">Entrega: revisar cada erro de banco de dados e complexidade.</p></span></label>
-        <label class="focus-week"><input type="checkbox" data-plan-key="w3"><span><h3>Semana 3 • 21–27/12</h3><p><strong>Desenvolvimento.</strong> Java, Spring, APIs, testes, requisitos e qualidade de software.</p><p class="text-sm-muted">Entrega: resolver questões e produzir um resumo curto de erros recorrentes.</p></span></label>
-        <label class="focus-week"><input type="checkbox" data-plan-key="w4"><span><h3>Semana 4 • 28/12–03/01</h3><p><strong>Arquitetura e operação.</strong> Integração, sistemas distribuídos, DevOps, containers e segurança.</p><p class="text-sm-muted">Entrega: revisar trade-offs e desenhar um fluxo de integração de ponta a ponta.</p></span></label>
-        <label class="focus-week"><input type="checkbox" data-plan-key="w5"><span><h3>Semana 5 • 04–10/01</h3><p><strong>Judiciário digital e revisão.</strong> CNJ, PDPJ-Br, MNI, LGPD, acessibilidade e tópicos do Anexo I ainda pendentes.</p><p class="text-sm-muted">Entrega: consolidar as normas e tecnologias que aparecem no edital.</p></span></label>
-        <label class="focus-week"><input type="checkbox" data-plan-key="w6"><span><h3>Semana 6 • 11–17/01</h3><p><strong>Simulados e discursiva.</strong> Faça dois simulados objetivos cronometrados; revise os erros e redija ao menos um estudo de caso de até 30 linhas.</p><p class="text-sm-muted">Entrega: lista final de pontos a revisar e uma resposta discursiva revisada.</p></span></label>
-        <label class="focus-week"><input type="checkbox" data-plan-key="w7"><span><h3>Semana 7 • 18–23/01</h3><p><strong>Revisão final e descanso.</strong> Retome resumos, fórmulas e erros recorrentes; reduza a carga na véspera.</p><p class="text-sm-muted">Entrega: materiais e logística da prova conferidos. Prova prevista para 24/01.</p></span></label>
+      <h2 id="plano-heading">25 dias: mínimo viável com prioridade no edital</h2>
+      <p class="focus-banner"><strong>Cenário apertado:</strong> planeje 60 minutos nos dias comuns. Use 10 min de recordação sem consulta, 30 min num tópico do edital, 15 min de questões e 5 min para registrar erros. Nos feriados ou dias críticos, faça o bloco de resgate de 25 min descrito abaixo. Se perder um dia, retome do próximo cartão; não dobre a carga.</p>
+      <p>Distribuição da prova: 10 questões de Português, 10 de Raciocínio Lógico e Matemático e 40 específicas; o estudo de caso vale 40 pontos. Por isso, a trilha reserva mais dias para TI e prática discursiva, mantendo revisões frequentes das duas matérias gerais.</p>
+      <p class="text-sm-muted">Os dias de estudo vão de 24/12 a 17/01. A partir de 18/01, faça apenas revisão curta e confira os avisos oficiais. O conteúdo abaixo é uma estratégia de estudo; o Anexo I e eventuais retificações da FGV definem o programa válido.</p>
+      <div class="focus-grid plan-day-list">
+        <label class="focus-day"><input type="checkbox" data-plan-key="d01"><span><h3>Dia 01 • 24/12 — diagnóstico</h3><p>Faça 10 questões variadas sem consulta. Separe erros em conteúdo, distração ou interpretação; escolha os três temas mais fracos.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d02"><span><h3>Dia 02 • 25/12 — feriado, 25 min</h3><p>Recorde os três erros de ontem e resolva 5 questões curtas de Português ou RLM. Pare ao completar o bloco mínimo.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d03"><span><h3>Dia 03 • 26/12 — Português</h3><p>Interpretação, inferência, coesão e sentido no contexto. Resolva 8 questões e justifique por que cada alternativa errada pareceu possível.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d04"><span><h3>Dia 04 • 27/12 — Raciocínio lógico</h3><p>Proposições, conectivos, equivalências e negações. Faça 8 questões e escreva uma regra curta para cada erro.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d05"><span><h3>Dia 05 • 28/12 — SQL essencial</h3><p>SELECT, filtros, JOIN, agregações e valores NULL. Treine leitura de consulta e explique o resultado antes de olhar a resposta.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d06"><span><h3>Dia 06 • 29/12 — modelagem e transações</h3><p>Modelo relacional, chaves, normalização, integridade e propriedades ACID. Faça uma tabela pequena e identifique suas dependências.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d07"><span><h3>Dia 07 • 30/12 — algoritmos</h3><p>Big-O, busca, ordenação, listas, pilhas, filas e árvores. Compare custo de tempo e memória em exemplos simples.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d08"><span><h3>Dia 08 • 31/12 — revisão curta, 25 min</h3><p>Revise cartões/erros dos dias 3 a 7 e responda 5 perguntas sem consultar. Não abra tema novo.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d09"><span><h3>Dia 09 • 01/01 — feriado, 25 min</h3><p>Recuperação ativa de SQL e algoritmos: explique em voz alta dois conceitos e faça 5 questões rápidas.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d10"><span><h3>Dia 10 • 02/01 — Java e orientação a objetos</h3><p>Classes, interfaces, herança, polimorfismo, exceções e coleções. Leia trechos curtos e preveja o comportamento.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d11"><span><h3>Dia 11 • 03/01 — Spring e APIs</h3><p>REST, HTTP, injeção de dependência, JPA e persistência. Desenhe uma requisição do endpoint até o banco.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d12"><span><h3>Dia 12 • 04/01 — requisitos e processo</h3><p>Requisitos, casos de uso, métodos ágeis, APF e SDD conforme o Anexo I. Diferencie artefatos e etapas com exemplos.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d13"><span><h3>Dia 13 • 05/01 — qualidade e testes</h3><p>Testes unitários, integração e aceitação; princípios SOLID e padrões do programa. Classifique exemplos e revise os erros.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d14"><span><h3>Dia 14 • 06/01 — arquitetura</h3><p>Componentes, camadas, APIs e integração. Compare decisões por acoplamento, disponibilidade, consistência e custo operacional.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d15"><span><h3>Dia 15 • 07/01 — web</h3><p>JavaScript/TypeScript e React/Angular listados no edital. Revise assincronismo, componentes, estado e chamadas a API.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d16"><span><h3>Dia 16 • 08/01 — mobile</h3><p>Dart/Flutter conforme o programa. Revise widgets, estado, navegação e consumo de serviço; faça 6 questões.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d17"><span><h3>Dia 17 • 09/01 — DevOps e nuvem</h3><p>Git, CI/CD, Docker, Kubernetes, IaC e observabilidade. Reconstrua o fluxo commit → build → teste → deploy.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d18"><span><h3>Dia 18 • 10/01 — segurança</h3><p>LGPD, controle de acesso, ameaças e ISO 27001/27002/27005 do edital. Faça uma tabela: risco, controle e evidência.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d19"><span><h3>Dia 19 • 11/01 — infraestrutura e dados</h3><p>Hardware, sistemas operacionais, redes, bancos e computação em nuvem. Priorize comparar conceitos que a banca costuma confundir.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d20"><span><h3>Dia 20 • 12/01 — Justiça digital e CNJ</h3><p>Revise PJe/PDPJ-Br e as resoluções CNJ citadas no Anexo I (370, 396, 468, 522 e 615), além de acessibilidade digital.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d21"><span><h3>Dia 21 • 13/01 — gestão documental e TJPB</h3><p>MoReq-Jus, RDC-Arq e PDTI TJPB 2024–2026 conforme o edital. Faça uma folha de siglas e finalidade, sem tentar decorar texto integral.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d22"><span><h3>Dia 22 • 14/01 — gerais em rotação</h3><p>10 questões alternadas de Português e RLM. Reveja só os erros; mantenha uma lista dos gatilhos de interpretação e fórmulas úteis.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d23"><span><h3>Dia 23 • 15/01 — TI em rotação</h3><p>Faça 8 a 10 questões variadas de TI, usando o simulado autoral e os PDFs anexados. Marque cada erro para uma última revisão direcionada.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d24"><span><h3>Dia 24 • 16/01 — estudo de caso</h3><p>Escreva uma resposta de até 30 linhas em 40 minutos. Revise atendimento ao problema, fundamentação técnica, organização e clareza.</p></span></label>
+        <label class="focus-day"><input type="checkbox" data-plan-key="d25"><span><h3>Dia 25 • 17/01 — fechamento</h3><p>Faça 10 questões cronometradas, corrija os erros e escolha no máximo cinco pontos para a semana final. Encerre com uma lista curta.</p></span></label>
+      </div>
+    </section>
+
+    <section aria-labelledby="reta-final-heading">
+      <h2 id="reta-final-heading">18–23/01: reta final sem sobrecarga</h2>
+      <div class="focus-stat-grid">
+        <article class="focus-stat"><strong>18/01 • conferir local</strong><span>A FGV prevê publicar os locais nesta data. Consulte o cartão de convocação e confirme endereço, trajeto e documentos.</span></article>
+        <article class="focus-stat"><strong>19–21/01 • revisar erros</strong><span>Faça blocos curtos nos pontos marcados; use recordação ativa e poucas questões, sem abrir um curso novo.</span></article>
+        <article class="focus-stat"><strong>22/01 • discursiva leve</strong><span>Releia a estrutura de resposta e pratique planejamento em tópicos; não precisa escrever outro texto completo se estiver cansado.</span></article>
+        <article class="focus-stat"><strong>23/01 • descanso e logística</strong><span>Separe itens permitidos conforme o edital, confira o trajeto e durma no horário habitual. Evite simulado longo.</span></article>
       </div>
     </section>
 
     <section aria-labelledby="rotina-heading">
-      <h2 id="rotina-heading">Rotina para cada bloco de estudo</h2>
+      <h2 id="rotina-heading">Como estudar quando o dia apertar</h2>
       <div class="focus-stat-grid">
-        <article class="focus-stat"><strong>1 • Estudar</strong><span>Leia o tópico do Anexo I e faça uma ficha breve.</span></article>
-        <article class="focus-stat"><strong>2 • Praticar</strong><span>Resolva questões sem consulta e marque o tempo.</span></article>
-        <article class="focus-stat"><strong>3 • Corrigir</strong><span>Registre o motivo do erro e retome o assunto depois.</span></article>
-        <article class="focus-stat"><strong>4 • Revisar</strong><span>Volte aos erros em intervalos curtos e antes do simulado.</span></article>
+        <article class="focus-stat"><strong>Bloco de resgate • 25 min</strong><span>5 min recordar sem consulta, 15 min responder questões, 5 min corrigir e registrar uma regra. Serve para preservar o hábito em dia crítico.</span></article>
+        <article class="focus-stat"><strong>Uma fonte por assunto</strong><span>Leia o item correspondente no edital e use o material já anexado. Evite pesquisar listas enormes de novidades fora do conteúdo programático.</span></article>
+        <article class="focus-stat"><strong>Transforme erro em pista</strong><span>Anote por que errou e qual sinal identifica a resposta certa. Revise essa pista no dia seguinte e alguns dias depois.</span></article>
+        <article class="focus-stat"><strong>Treine a prova real</strong><span>A objetiva tem 60 itens e o estudo de caso vale 40 pontos. Este simulado do site tem 30 itens autorais e complementa os PDFs.</span></article>
       </div>
+      <p class="focus-banner"><strong>Fontes oficiais:</strong> <a href="https://conhecimento.fgv.br/concursos/tjpb26" target="_blank" rel="noopener noreferrer">página do concurso na FGV</a> para avisos, listas e local de prova; <a href="https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-tjpb_11.11.pdf" target="_blank" rel="noopener noreferrer">edital retificado (PDF oficial)</a> para o conteúdo programático e regras; <a href="https://www.tjpb.jus.br/w/concurso-do-tjpb-confira-datas-etapas-e-orienta%C3%A7%C3%B5es-aos-candidatos" target="_blank" rel="noopener noreferrer">comunicado do TJPB</a> para datas e orientações. A prova está prevista para 24/01/2027, 13h–18h, com fechamento dos portões às 12h30.</p>
     </section>
   </main>
 
-  <footer class="page-footer"><span>Plano editável neste navegador.</span></footer>
+  <footer class="page-footer"><span>Plano de 25 dias • checklist editável neste navegador.</span></footer>
   <nav class="focus-pager" aria-label="Avançar na sequência de estudo">
     <a href="anexados.html">← Etapa anterior: Anexados</a>
     <span class="text-sm-muted">Etapa 04 de 04 • Plano</span>
