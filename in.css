@@ -1121,10 +1121,13 @@ input[type="range"] {
 .focus-result strong { display: block; color: var(--primary); font-size: 1.35rem; }
 .focus-document { display: grid; gap: var(--space-sm); padding: var(--space-md); border: var(--card-border); background: var(--surface-container-low); }
 .focus-document a { overflow-wrap: anywhere; }
-.focus-week { display: grid; grid-template-columns: auto 1fr; gap: var(--space-md); align-items: start; padding: var(--space-md); border: var(--card-border); background: var(--surface-container-low); }
-.focus-week input { margin-top: 0.35rem; accent-color: var(--primary); }
-.focus-week h3 { margin-bottom: var(--space-xs); }
-.focus-week p + p { margin-top: var(--space-xs); }
+.focus-day { display: grid; grid-template-columns: auto 1fr; gap: var(--space-md); align-items: start; padding: var(--space-md); border: var(--card-border); background: var(--surface-container-low); }
+.focus-day input { margin-top: 0.35rem; accent-color: var(--primary); }
+.focus-day h3 { margin-bottom: var(--space-xs); font-family: var(--font-sans); font-size: 1rem; }
+.focus-day p + p { margin-top: var(--space-xs); }
+.plan-day-list { grid-template-columns: minmax(0, 1fr); }
+.quiz-error-note-label { display: block; margin-top: var(--space-md); margin-bottom: var(--space-xs); color: var(--on-surface-variant); font-size: 0.875rem; font-weight: 600; }
+.quiz-error-note { min-height: 4rem; }
 .focus-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
 .focus-page .page-footer { margin-top: var(--space-md); }
 @media (max-width: 640px) {
