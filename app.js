@@ -809,6 +809,9 @@ let appState = {
   completedTopics: [],
   selectedTopicId: `arq-1`,
   quizAnswers: {},       // { q1: 'B', ... }
+  quizOrder: [],
+  quizOptionOrder: {},
+  quizNotes: {},
   currentQuizDomain: `all`,
   currentQuizIdx: 0,
   essayCase: `case1`,
@@ -835,6 +838,9 @@ async function loadPersistedState() {
         if (Array.isArray(saved.completedTopics)) appState.completedTopics = saved.completedTopics;
         if (typeof saved.selectedTopicId === `string`) appState.selectedTopicId = saved.selectedTopicId;
         if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+        if (Array.isArray(saved.quizOrder)) appState.quizOrder = saved.quizOrder;
+        if (saved.quizOptionOrder && typeof saved.quizOptionOrder === `object`) appState.quizOptionOrder = saved.quizOptionOrder;
+        if (saved.quizNotes && typeof saved.quizNotes === `object`) appState.quizNotes = saved.quizNotes;
         if (typeof saved.currentQuizDomain === `string`) appState.currentQuizDomain = saved.currentQuizDomain;
         if (typeof saved.currentQuizIdx === `number`) appState.currentQuizIdx = saved.currentQuizIdx;
         if (typeof saved.essayCase === `string` && ESSAY_CASES[saved.essayCase]) appState.essayCase = saved.essayCase;
@@ -874,6 +880,7 @@ async function saveState() {
 document.addEventListener(`DOMContentLoaded`, async function () {
   syncThemeToggle();
   await loadPersistedState();
+  const quizRandomizationChanged = ensureQuizRandomization();
 
   initCalculatorFromState();
   initDomainChips();
@@ -884,6 +891,7 @@ document.addEventListener(`DOMContentLoaded`, async function () {
   restoreChecklistsFromState();
   updateAllKPIs();
   renderEditalChart();
+  if (quizRandomizationChanged) await saveState();
 
   if (window.lucide && typeof window.lucide.createIcons === `function`) {
     window.lucide.createIcons();
@@ -1288,15 +1296,99 @@ function renderTopicDetail(topicId) {
 // =========================================================
 // PILLAR 3: FGV INTERACTIVE QUIZ
 // =========================================================
+function shuffleArray(items) {
+  const shuffled = items.slice();
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temporary = shuffled[i];
+    shuffled[i] = shuffled[j];
+    shuffled[j] = temporary;
+  }
+  return shuffled;
+}
+
+function sameSequence(first, second) {
+  return Array.isArray(first) && Array.isArray(second) && first.length === second.length
+    && first.every(function (value, index) { return value === second[index]; });
+}
+
+function isPermutation(candidate, source) {
+  return Array.isArray(candidate)
+    && candidate.length === source.length
+    && new Set(candidate).size === source.length
+    && candidate.every(function (value) { return source.includes(value); });
+}
+
+function shuffleDifferent(items, previous) {
+  const shuffled = shuffleArray(items);
+  if (shuffled.length > 1 && sameSequence(shuffled, previous)) {
+    const first = shuffled[0];
+    shuffled[0] = shuffled[1];
+    shuffled[1] = first;
+  }
+  return shuffled;
+}
+
+function ensureQuizRandomization(forceNew) {
+  let changed = false;
+  const questionIds = QUIZ_QUESTIONS.map(function (q) { return q.id; });
+  if (forceNew || !isPermutation(appState.quizOrder, questionIds)) {
+    appState.quizOrder = shuffleDifferent(questionIds, appState.quizOrder);
+    changed = true;
+  }
+
+  if (!appState.quizOptionOrder || typeof appState.quizOptionOrder !== `object` || Array.isArray(appState.quizOptionOrder)) {
+    appState.quizOptionOrder = {};
+    changed = true;
+  }
+  QUIZ_QUESTIONS.forEach(function (q) {
+    const sourceLetters = q.options.map(function (option) { return option.letter; });
+    const previous = appState.quizOptionOrder[q.id];
+    if (forceNew || !isPermutation(previous, sourceLetters)) {
+      appState.quizOptionOrder[q.id] = shuffleDifferent(sourceLetters, previous);
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+function getRandomizedQuizQuestions() {
+  ensureQuizRandomization();
+  const questionsById = new Map(QUIZ_QUESTIONS.map(function (q) { return [q.id, q]; }));
+  return appState.quizOrder.map(function (id) { return questionsById.get(id); }).filter(Boolean);
+}
+
+function getPresentedQuizOptions(question) {
+  ensureQuizRandomization();
+  const optionsByLetter = new Map(question.options.map(function (option) { return [option.letter, option]; }));
+  const order = appState.quizOptionOrder[question.id];
+  return order.map(function (originalLetter, index) {
+    const option = optionsByLetter.get(originalLetter);
+    if (!option) return null;
+    return {
+      originalLetter: originalLetter,
+      displayLetter: String.fromCharCode(65 + index),
+      text: option.text
+    };
+  }).filter(Boolean);
+}
+
+function getDisplayedQuizLetter(question, originalLetter) {
+  const order = appState.quizOptionOrder[question.id] || [];
+  const index = order.indexOf(originalLetter);
+  return index >= 0 ? String.fromCharCode(65 + index) : originalLetter;
+}
+
 function getFilteredQuizList() {
-  if (appState.currentQuizDomain === `all`) return QUIZ_QUESTIONS;
+  const randomizedQuestions = getRandomizedQuizQuestions();
+  if (appState.currentQuizDomain === `all`) return randomizedQuestions;
   if (appState.currentQuizDomain === `gerais`) {
-    return QUIZ_QUESTIONS.filter(function (q) { return q.domain === `Português` || q.domain === `RLM`; });
+    return randomizedQuestions.filter(function (q) { return q.domain === `Português` || q.domain === `RLM`; });
   }
   if (appState.currentQuizDomain === `ti`) {
-    return QUIZ_QUESTIONS.filter(function (q) { return q.domain !== `Português` && q.domain !== `RLM`; });
+    return randomizedQuestions.filter(function (q) { return q.domain !== `Português` && q.domain !== `RLM`; });
   }
-  return QUIZ_QUESTIONS.filter(function (q) { return q.domain === appState.currentQuizDomain; });
+  return randomizedQuestions.filter(function (q) { return q.domain === appState.currentQuizDomain; });
 }
 
 function filterQuizQuestions() {
@@ -1336,16 +1428,25 @@ function answerQuizQuestion(qId, letter) {
   saveState();
 }
 
+let quizNoteSaveTimer = null;
+function saveQuizErrorNote(qId, value) {
+  appState.quizNotes[qId] = value;
+  if (quizNoteSaveTimer) window.clearTimeout(quizNoteSaveTimer);
+  quizNoteSaveTimer = window.setTimeout(function () { saveState(); }, 500);
+}
+
 function handleResetQuiz(btn) {
   if (btn.dataset.armed !== `true`) {
     btn.dataset.armed = `true`;
-    btn.textContent = `Confirmar Limpeza`;
+    btn.textContent = `Confirmar novo sorteio`;
     return;
   }
   btn.dataset.armed = `false`;
-  btn.textContent = `Limpar Simulado`;
+  btn.textContent = `Sortear novas questões`;
   appState.quizAnswers = {};
+  appState.quizNotes = {};
   appState.currentQuizIdx = 0;
+  ensureQuizRandomization(true);
   renderQuizArea();
   updateAllKPIs();
   saveState();
@@ -1387,19 +1488,21 @@ function renderQuizArea() {
 
   const userAns = appState.quizAnswers[q.id];
   const isAnswered = Boolean(userAns);
+  const presentedOptions = getPresentedQuizOptions(q);
+  const userDisplayLetter = userAns ? getDisplayedQuizLetter(q, userAns) : ``;
 
-  const optionsHtml = q.options.map(function (opt) {
+  const optionsHtml = presentedOptions.map(function (opt) {
     let optCls = `option-btn`;
     if (isAnswered) {
-      if (opt.letter === q.correct) {
+      if (opt.originalLetter === q.correct) {
         optCls += ` is-correct-answer`;
-      } else if (opt.letter === userAns && userAns !== q.correct) {
+      } else if (opt.originalLetter === userAns && userAns !== q.correct) {
         optCls += ` is-wrong-answer`;
       }
     }
     return `
-      <button type="button" class="${optCls}" ${isAnswered ? `disabled` : ``} onclick="answerQuizQuestion('${q.id}', '${opt.letter}')">
-        <span class="option-letter">${opt.letter})</span>
+      <button type="button" class="${optCls}" ${isAnswered ? `disabled` : ``} onclick="answerQuizQuestion('${q.id}', '${opt.originalLetter}')">
+        <span class="option-letter">${opt.displayLetter})</span>
         <span>${opt.text}</span>
       </button>
     `;
@@ -1412,11 +1515,12 @@ function renderQuizArea() {
       <div class="feedback-box ${isRight ? `is-correct` : `is-wrong`}">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
           <strong style="color:${isRight ? `var(--positive)` : `var(--error)`};">
-            ${isRight ? `Resposta Correta (${q.correct})` : `Incorreta — Você marcou (${userAns}) • Gabarito: (${q.correct})`}
+            ${isRight ? `Resposta Correta (${getDisplayedQuizLetter(q, q.correct)})` : `Incorreta — Você marcou (${userDisplayLetter}) • Gabarito: (${getDisplayedQuizLetter(q, q.correct)})`}
           </strong>
           <span class="tag ${isRight ? `tag-green` : `tag-red`}">${isRight ? `+1 ponto` : `0 ponto`}</span>
         </div>
         <p style="font-size:0.9375rem;">${q.explanation}</p>
+        ${!isRight ? `<label class="quiz-error-note-label" for="quiz-note-${q.id}">O que te confundiu? Registre uma pista curta para revisar depois.</label><textarea class="textarea-control quiz-error-note" id="quiz-note-${q.id}" rows="2" placeholder="Ex.: confundi INNER JOIN com LEFT JOIN" oninput="saveQuizErrorNote('${q.id}', this.value)">${escapeHtml(appState.quizNotes[q.id] || ``)}</textarea>` : ``}
       </div>
     `;
   }
@@ -1713,6 +1817,9 @@ function exportProgressReport() {
     }
   });
   const rTotal = Number(appState.essayRubric.a || 0) + Number(appState.essayRubric.b || 0) + Number(appState.essayRubric.c || 0) + Number(appState.essayRubric.d || 0);
+  const errorNotes = QUIZ_QUESTIONS.filter(function (q) { return appState.quizNotes[q.id]; }).map(function (q) {
+    return `- ${q.topicTag}: ${appState.quizNotes[q.id]}`;
+  });
   const lines = [
     `RELATÓRIO DE PREPARAÇÃO — CONCURSO TJPB 2026 (BANCA FGV)`,
     `Cargo: Analista Judiciário — Desenvolvimento de Sistemas`,
@@ -1722,6 +1829,8 @@ function exportProgressReport() {
     `   - Cortes oficiais: ampla 36/60; vagas reservadas 28,8/60 (mínimo prático 29 acertos).`,
     `3. DISCURSIVA (ESTUDO DE CASO): Autoavaliação ${rTotal.toFixed(1)} / 40 pontos`,
     `   - Linhas no rascunho atual (${appState.essayCase}): ${estimateLines(appState.essayDrafts[appState.essayCase] || ``)} / 30`,
+    `4. PISTAS DOS ERROS PARA REVISAR:`,
+    ...(errorNotes.length ? errorNotes : [`(Nenhuma anotação registrada no simulado)`]),
     ``,
     `RASCUNHO DISCURSIVO ATUAL:`,
     `----------------------------------------------------------`,
@@ -1751,6 +1860,9 @@ function handleResetAll(btn) {
     completedTopics: [],
     selectedTopicId: `arq-1`,
     quizAnswers: {},
+    quizOrder: [],
+    quizOptionOrder: {},
+    quizNotes: {},
     currentQuizDomain: `all`,
     currentQuizIdx: 0,
     essayCase: `case1`,
@@ -1760,6 +1872,7 @@ function handleResetAll(btn) {
     calc: { modality: `pcd`, gerais: 12, especificos: 24, discursiva: 30 }
   };
 
+  ensureQuizRandomization();
   initCalculatorFromState();
   currentDomainFilter = `Todos`;
   initDomainChips();
